@@ -1,0 +1,46 @@
+1) Observe the structureas of a given EMPLOYEE table as below and suggest if this table can be further Normalized
+EMPNO,ENAME,SAL,DEPTNO,DNAME,LOC
+Explain what normal form this table is and how you can make this into next normal form
+
+Answer:
+    - Current Normal Form: 1st Normal Form (1NF) or 2nd Normal Form (2NF). Assuming EMPNO is the primary key, there are no composite keys, so there are no partial dependencies (satisfying 2NF). However, it violates 3rd Normal Form (3NF) because of a transitive dependency: EMPNO -> DEPTNO and DEPTNO -> (DNAME, LOC). Thus, the non-prime attributes DNAME and LOC are transitively dependent on the primary key EMPNO via DEPTNO.
+
+    - Can it be further normalized?: Yes, to 3rd Normal Form (3NF).
+
+    - Solution to reach next normal form: Decompose the table into two separate tables to eliminate the transitive dependency:
+      1. EMPLOYEE_DETAILS (EMPNO, ENAME, SAL, DEPTNO) -> Where EMPNO is the Primary Key and DEPTNO is a Foreign Key.
+      2. DEPARTMENT_DETAILS (DEPTNO, DNAME, LOC) -> Where DEPTNO is the Primary Key.
+
+
+
+
+
+2) Observe the structureas of a given STUDENT table as below and suggest if this table can be further Normalized
+ROLLNO, NAME,AGE,EXAM, MARKS, GRADE
+Explain what normal form this table is and how you can make this into next normal form
+
+Answer:
+    - Current Normal Form: 1st Normal Form (1NF). The table relies on a composite primary key (ROLLNO, EXAM) to uniquely identify the MARKS and GRADE for a specific exam. However, the attributes NAME and AGE depend only on ROLLNO, not on the EXAM. This creates a partial dependency, which violates 2nd Normal Form (2NF).
+
+    - Can it be further normalized?: Yes, to 2nd Normal Form (2NF).
+
+    - Solution to reach next normal form: Decompose the table into two tables to eliminate the partial dependencies:
+      1. STUDENT_BASE (ROLLNO, NAME, AGE) -> Where ROLLNO is the Primary Key.
+      2. STUDENT_EXAMS (ROLLNO, EXAM, MARKS, GRADE) -> Where (ROLLNO, EXAM) is the composite Primary Key.
+
+
+
+
+
+
+
+3) Observe the structure of a given EMPLOYEE table and suggest what kind of problem this table has and how to solve the problem
+EMPNO,PROJECT_NO,NO_OF_DAYS,CUSTOMERNAME
+In the above table EMPNO AND PROJECT_NO both are together a composite primary key
+
+Answer:
+    - Problem Identified: The table suffers from a partial dependency, which violates 2nd Normal Form (2NF). The attribute CUSTOMERNAME depends solely on the PROJECT_NO, meaning it is only partially dependent on the composite primary key (EMPNO, PROJECT_NO). This causes data redundancy (repeating the customer name for every employee on the same project) and leads to insertion, deletion, and update anomalies.
+    
+    - Solution: Decompose the table into two separate tables to satisfy 2NF:
+      1. EMPLOYEE_PROJECT (EMPNO, PROJECT_NO, NO_OF_DAYS) -> Where (EMPNO, PROJECT_NO) remains the composite Primary Key.
+      2. PROJECT_CUSTOMER (PROJECT_NO, CUSTOMERNAME) -> Where PROJECT_NO is the Primary Key.
